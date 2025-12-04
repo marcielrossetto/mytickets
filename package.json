@@ -8,10 +8,10 @@
     "start": "npm run migration:run && npm run seed && node dist/src/index.js",
     "dev": "ts-node-dev src/server.ts",
     "migration:run": "prisma migrate deploy",
-    "test": "dotenv -e .env.test -- jest --runInBand",
-    "test:coverage": "dotenv -e .env.test -- jest --coverage --runInBand",
+     "test": "dotenv -e .env.test jest --runInBand",
+    "test:coverage": "dotenv -e .env.test jest --coverage --runInBand",
     "test:migration": "dotenv -e .env.test -- prisma migrate deploy",
-    "test:setup": "npm run test:migration"
+    "test:setup": "dotenv -e .env.test prisma migrate deploy"
   },
   "keywords": [],
   "author": "",
